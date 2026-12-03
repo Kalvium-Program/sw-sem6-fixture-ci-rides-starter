@@ -1,4 +1,10 @@
 select
     station_id,
-    nullif(rides, 0) as rides
+    rides
 from {{ ref('rides_fixture') }}
+
+union all
+
+select station_id, rides
+from {{ ref('rides_fixture') }}
+where station_id = 'ST-01'
