@@ -1,0 +1,8 @@
+version: 2
+models:
+  - name: stg_rides
+    columns:
+      - name: station_id
+        data_tests: [not_null, unique]
+      - name: rides
+        data_tests: [not_null]
